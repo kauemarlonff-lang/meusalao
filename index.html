@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaue Morde Grelo - Salão Feminino</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: url('https://i.ibb.co/Zp90JJwR/Zp90JJwR.jpg') center/cover no-repeat fixed;
+      position: relative;
+      color: #222;
+    }
+
+    /* Fundo transparente */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.45);
+      z-index: -1;
+      backdrop-filter: blur(1px);
+    }
+
+    header {
+      background-color: #222;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 20px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 80px 20px;
+      text-align: center;
+      color: #111;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 25px;
+      background-color: #1f1f1f;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #444;
+    }
+
+    /* GRID de serviços */
+    .services {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .services h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 25px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .service-card h3 {
+      text-align: center;
+      padding: 15px 0;
+      font-size: 1.3rem;
+    }
+
+    /* FORMULÁRIO DE AGENDAMENTO */
+    #appointment-form {
+      max-width: 600px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.88);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #appointment-form input, #appointment-form select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #222;
+      color: #fff;
+      margin-top: 60px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Kaue Morde Grelo</h1>
+  <nav>
+    <a href="#services">Serviços</a>
+    <a href="#appointment-form">Agendar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Salão Feminino Exclusivo</h2>
+  <p>Os cortes mais modernos, elegantes e profissionais.</p>
+  <a href="#appointment-form" class="btn">Agende Seu Horário</a>
+</section>
+
+<section class="services" id="services">
+  <h2>Nossos Cortes</h2>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <img src="https://i.ibb.co/Q73bJbjp/image.jpg">
+      <h3>Corte Moderno Feminino</h3>
+    </div>
+
+    <div class="service-card">
+      <img src="https://i.ibb.co/Q73bJbjp/image.jpg">
+      <h3>Corte Longo Elegante</h3>
+    </div>
+
+    <div class="service-card">
+      <img src="https://i.ibb.co/Q73bJbjp/image.jpg">
+      <h3>Corte Curto Estiloso</h3>
+    </div>
+
+    <div class="service-card">
+      <img src="https://i.ibb.co/Q73bJbjp/image.jpg">
+      <h3>Corte Repicado</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- AGENDAMENTO REAL -->
+<section id="appointment-form">
+  <h2>Agendar Horário</h2>
+  <form id="form">
+    <input type="text" id="name" placeholder="Seu nome" required>
+
+    <select id="service" required>
+      <option disabled selected>Escolha o serviço</option>
+      <option>Corte Moderno Feminino</option>
+      <option>Corte Longo Elegante</option>
+      <option>Corte Curto Estiloso</option>
+      <option>Corte Repicado</option>
+    </select>
+
+    <input type="date" id="date" required>
+
+    <select id="time" required>
+      <option disabled selected>Escolha o horário</option>
+      <option>09:00</option>
+      <option>10:00</option>
+      <option>11:00</option>
+      <option>14:00</option>
+      <option>15:00</option>
+      <option>16:00</option>
+    </select>
+
+    <button class="btn" type="submit">Confirmar Agendamento</button>
+  </form>
+</section>
+
+<footer>
+  © 2025 Kaue Morde Grelo – Todos os direitos reservados.
+</footer>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Agendamento enviado com sucesso!");
+});
+</script>
+
+</body>
+</html>
